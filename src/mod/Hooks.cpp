@@ -17,6 +17,10 @@ std::atomic<long long> g_actorCulled{0};
 std::atomic<long long> g_blockSeen{0};
 std::atomic<long long> g_blockCulled{0};
 
+Vec3 const& cameraPos(BaseActorRenderContext& ctx) {
+    return *(*ctx.mImpl)->mCameraPosition;
+}
+
 bool beyondRange(Vec3 const& a, Vec3 const& b, float range) {
     if (range <= 0.0f) return false;
     float const dx = a.x - b.x;
@@ -39,7 +43,7 @@ LL_TYPE_INSTANCE_HOOK(
     CullActorRenderHook,
     ll::memory::HookPriority::Normal,
     ActorRenderDispatcher,
-    &ActorRenderDispatcher::$render,
+    &ActorRenderDispatcher::render,
     void,
     BaseActorRenderContext& ctx,
     Actor&                  entity,
@@ -63,7 +67,7 @@ LL_TYPE_INSTANCE_HOOK(
     CullActorRenderHookEx,
     ll::memory::HookPriority::Normal,
     ActorRenderDispatcher,
-    &ActorRenderDispatcher::$render,
+    &ActorRenderDispatcher::render,
     void,
     BaseActorRenderContext& ctx,
     Actor&                  entity,
@@ -90,7 +94,7 @@ LL_TYPE_INSTANCE_HOOK(
     CullBlockActorRenderHook,
     ll::memory::HookPriority::Normal,
     BlockActorRenderDispatcher,
-    &BlockActorRenderDispatcher::$render,
+    &BlockActorRenderDispatcher::render,
     void,
     BaseActorRenderContext&                 ctx,
     BlockSource&                            source,
