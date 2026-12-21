@@ -126,17 +126,18 @@ LL_TYPE_INSTANCE_HOOK(
     origin(ctx, source, component, block, renderPos, worldPos, renderAlphaLayer, forcedMat, forceTex, breakingAmount, renderMetadata);
 }
 
-// Auto-sprint: after the local player's own tick, force sprinting while
+// Auto-sprint: after the local player's world tick, force sprinting while
 // moving horizontally (not sneaking/swimming). Vanilla sprint conditions
 // (food, collisions) still apply on subsequent ticks.
 LL_TYPE_INSTANCE_HOOK(
     CullAutoSprintHook,
     ll::memory::HookPriority::Normal,
     LocalPlayer,
-    &LocalPlayer::$aiStep,
-    void
+    &LocalPlayer::$tickWorld,
+    void,
+    Tick const& tick
 ) {
-    origin();
+    origin(tick);
     auto const& cfg = CullMod::getInstance().getConfig();
     if (!cfg.enabled || !cfg.autoSprint) return;
     auto& self = get();
@@ -148,11 +149,11 @@ LL_TYPE_INSTANCE_HOOK(
 }
 
 // Fullbright: max sky+block light for newly tessellated chunks.
-LL_TYPE_INSTANCE_HOOK(
+// getLightColor is non-virtual (no $ wrapper) -> static hook form.
+LL_STATIC_HOOK(
     CullFullbrightHook,
     ll::memory::HookPriority::Normal,
-    BlockTessellatorCache,
-    &BlockTessellatorCache::$getLightColor,
+    &BlockTessellatorCache::getLightColor,
     BrightnessPair,
     BlockPos const& p,
     Block const*    blockHint
