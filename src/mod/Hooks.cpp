@@ -8,6 +8,8 @@
 #include <mc/client/player/LocalPlayer.h>
 #include <mc/client/renderer/blockactor/BlockActorRenderDispatcher.h>
 #include <mc/client/renderer/block/BlockTessellatorCache.h>
+#include <mc/client/renderer/ptexture/BaseLightData.h>
+#include <mc/client/renderer/ptexture/BaseLightTextureImageBuilder.h>
 #include <mc/common/Brightness.h>
 #include <mc/deps/minecraft_renderer/framebuilder/dragon/RenderMetadata.h>
 #include <mc/world/actor/Actor.h>
@@ -19,6 +21,19 @@
 namespace cullmod {
 
 namespace {
+
+std::atomic<long long> g_sprintSets{0};
+
+// Unbuffered status log in the mod config dir (survives log-flush loss).
+void statusLog(const char* msg) {
+    auto dir = CullMod::getInstance().getSelf().getConfigDir();
+    FILE* f = fopen((dir / "status.log").string().c_str(), "a");
+    if (f) {
+        fprintf(f, "%s\n", msg);
+        fflush(f);
+        fclose(f);
+    }
+}
 
 std::atomic<long long> g_actorSeen{0};
 std::atomic<long long> g_actorCulled{0};
@@ -41,6 +56,10 @@ void maybeLogStats(long long seen, long long culled, const char* what) {
     if (seen == 1 || (seen % 20000) == 0) {
         auto& logger = CullMod::getInstance().getSelf().getLogger();
         logger.info("{} render seen={}, culled={}", what, seen, culled);
+        char buf[128];
+        snprintf(buf, sizeof(buf), "%s render seen=%lld culled=%lld sprintSets=%lld",
+                 what, seen, culled, (long long)g_sprintSets.load());
+        statusLog(buf);
     }
 }
 
@@ -150,36 +169,81 @@ LL_TYPE_INSTANCE_HOOK(
     Vec3 const& v = player->getVelocity();
     if (v.x * v.x + v.z * v.z > 0.01f) {
         player->setSprinting(true);
+        long long sets = ++g_sprintSets;
+        if ((sets % 1000) == 0) {
+            char buf[96];
+            snprintf(buf, sizeof(buf), "auto-sprint sets=%lld", sets);
+            statusLog(buf);
+        }
     }
 }
 
-// Fullbright: max sky+block light for newly tessellated chunks.
-// getLightColor has no generated $ wrapper (MCNAPI internal), so hook
-// by mangled symbol name (MSVC mangling, verified pattern from SDK).
-LL_STATIC_HOOK(
-    CullFullbrightHook,
+// Fullbright: build the light texture from max-brightness light data
+// (zeroed darkening factors, gamma 1, max ambient boost, clamped).
+// The old getLightColor symbol hook was removed: its symbol is marked
+// unavailable by the SDK (deprecated), so it never resolved.
+LL_TYPE_INSTANCE_HOOK(
+    CullFullbrightBuildHook,
     ll::memory::HookPriority::Normal,
-    ll::memory::SymbolView{"?getLightColor@BlockTessellatorCache@@QEAA?AUBrightnessPair@@AEBVBlockPos@@PEBVBlock@@@Z"},
-    BrightnessPair,
-    BlockPos const& p,
-    Block const*    blockHint
+    BaseLightTextureImageBuilder,
+    &BaseLightTextureImageBuilder::$buildImage,
+    bool,
+    BaseLightData const& lightData,
+    mce::Image*          targetImage,
+    uint                 imageLength,
+    float                a,
+    float                ambientBoost,
+    bool                 clampToMinimum
 ) {
     auto const& cfg = CullMod::getInstance().getConfig();
     if (cfg.enabled && cfg.fullbright) {
-        return BrightnessPair{Brightness::MAX(), Brightness::MAX()};
+        BaseLightData copy = lightData;
+        *copy.mGamma            = 1.0f;
+        *copy.mDarkenWorldAmount = 0.0f;
+        *copy.mSkyDarken         = 0.0f;
+        *copy.mDarknessFactor    = 0.0f;
+        return origin(copy, targetImage, imageLength, a, 1.0f, true);
     }
-    return origin(p, blockHint);
+    return origin(lightData, targetImage, imageLength, a, ambientBoost, clampToMinimum);
+}
+
+LL_TYPE_INSTANCE_HOOK(
+    CullFullbrightBuildSplitHook,
+    ll::memory::HookPriority::Normal,
+    BaseLightTextureImageBuilder,
+    &BaseLightTextureImageBuilder::$buildImageSplit,
+    bool,
+    BaseLightData const& lightData,
+    mce::Image*          targetImage,
+    uint                 imageLength,
+    float                a,
+    bool                 clampToMinimum
+) {
+    auto const& cfg = CullMod::getInstance().getConfig();
+    if (cfg.enabled && cfg.fullbright) {
+        BaseLightData copy = lightData;
+        *copy.mGamma            = 1.0f;
+        *copy.mDarkenWorldAmount = 0.0f;
+        *copy.mSkyDarken         = 0.0f;
+        *copy.mDarknessFactor    = 0.0f;
+        return origin(copy, targetImage, imageLength, a, true);
+    }
+    return origin(lightData, targetImage, imageLength, a, clampToMinimum);
 }
 
 void installHooks() {
     auto& logger = CullMod::getInstance().getSelf().getLogger();
-    auto sym = ll::memory::resolveIdentifier<void*>(
-        ll::memory::SymbolView{"?getLightColor@BlockTessellatorCache@@QEAA?AUBrightnessPair@@AEBVBlockPos@@PEBVBlock@@@Z"}
-    );
+    auto const& cfg = CullMod::getInstance().getConfig();
     logger.info(
-        "LeviCull hooks registered (actor + block-actor culling, auto-sprint, fullbright); getLightColor symbol={}",
-        sym ? "resolved" : "NOT RESOLVED"
+        "LeviCull hooks registered (actor + block-actor culling, auto-sprint={}, fullbright={})",
+        cfg.autoSprint, cfg.fullbright
     );
+    char buf[256];
+    snprintf(buf, sizeof(buf),
+             "installHooks: enabled=%d entityRange=%.1f blockEntityRange=%.1f autoSprint=%d fullbright=%d",
+             (int)cfg.enabled, (double)cfg.entityRange, (double)cfg.blockEntityRange,
+             (int)cfg.autoSprint, (int)cfg.fullbright);
+    statusLog(buf);
 }
 
 } // namespace cullmod
