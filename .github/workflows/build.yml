@@ -43,12 +43,25 @@ jobs:
           path: |
             bin/
 
+      - name: Collect SDK headers into workspace
+        shell: pwsh
+        run: |
+          $dst = "sdk-headers-include"
+          New-Item -ItemType Directory -Force $dst | Out-Null
+          Get-ChildItem "$env:LOCALAPPDATA\.xmake\packages\l\levilamina\*\*\include" -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+            Copy-Item -Recurse -Force "$($_.FullName)\*" $dst -ErrorAction SilentlyContinue
+          }
+          if (Test-Path "build") {
+            Get-ChildItem "build" -Directory -Recurse -Depth 4 -Filter include -ErrorAction SilentlyContinue | ForEach-Object {
+              Copy-Item -Recurse -Force "$($_.FullName)\*" $dst -ErrorAction SilentlyContinue
+            }
+          }
+          Get-ChildItem $dst -Recurse -File | Select-Object -First 30 FullName
+
       - name: Upload generated SDK headers (for hook development)
         uses: actions/upload-artifact@v7
         with:
           name: sdk-headers-${{ github.sha }}
           if-no-files-found: warn
           path: |
-            build/.xmake/**/include/mc/**
-            ~/AppData/Local/.xmake/packages/**/include/mc/**
-            ~/AppData/Local/.xmake/packages/**/include/ll/**
+            sdk-headers-include/**
