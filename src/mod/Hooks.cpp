@@ -3,12 +3,15 @@
 #include <ll/api/memory/Hook.h>
 #include <mc/client/renderer/BaseActorRenderContext.h>
 #include <mc/client/renderer/actor/ActorRenderDispatcher.h>
+#include <ll/api/service/TargetedBedrock.h>
+#include <mc/client/game/ClientInstance.h>
 #include <mc/client/player/LocalPlayer.h>
 #include <mc/client/renderer/blockactor/BlockActorRenderDispatcher.h>
 #include <mc/client/renderer/block/BlockTessellatorCache.h>
 #include <mc/common/Brightness.h>
 #include <mc/deps/minecraft_renderer/framebuilder/dragon/RenderMetadata.h>
 #include <mc/world/actor/Actor.h>
+#include <mc/world/level/Level.h>
 #include <mc/world/level/block/BrightnessPair.h>
 #include <atomic>
 #include <cmath>
@@ -126,25 +129,27 @@ LL_TYPE_INSTANCE_HOOK(
     origin(ctx, source, component, block, renderPos, worldPos, renderAlphaLayer, forcedMat, forceTex, breakingAmount, renderMetadata);
 }
 
-// Auto-sprint: after the local player's world tick, force sprinting while
-// moving horizontally (not sneaking/swimming). Vanilla sprint conditions
-// (food, collisions) still apply on subsequent ticks.
+// Auto-sprint: after each level tick, force sprinting for the local
+// player while moving horizontally (not sneaking/swimming). Vanilla
+// sprint conditions (food, collisions) still apply on subsequent ticks.
 LL_TYPE_INSTANCE_HOOK(
     CullAutoSprintHook,
     ll::memory::HookPriority::Normal,
-    LocalPlayer,
-    &LocalPlayer::$tickWorld,
-    void,
-    Tick const& tick
+    Level,
+    &Level::$tick,
+    void
 ) {
-    origin(tick);
+    origin();
     auto const& cfg = CullMod::getInstance().getConfig();
     if (!cfg.enabled || !cfg.autoSprint) return;
-    auto& self = get();
-    if (self.isSneaking() || self.isSwimming()) return;
-    Vec3 const& v = self.getVelocity();
+    auto ci = ll::service::getClientInstance();
+    if (!ci) return;
+    LocalPlayer* player = ci->getLocalPlayer();
+    if (!player) return;
+    if (player->isSneaking() || player->isSwimming()) return;
+    Vec3 const& v = player->getVelocity();
     if (v.x * v.x + v.z * v.z > 0.01f) {
-        self.setSprinting(true);
+        player->setSprinting(true);
     }
 }
 
