@@ -8,6 +8,8 @@ struct CullConfig {
     float entityRange        = 64.0f; // blocks (0 = unlimited)
     float blockEntityRange   = 48.0f; // blocks (0 = unlimited)
     bool  logStats           = true;
+    bool  autoSprint         = true;
+    bool  fullbright         = true;
 };
 
 class CullMod {

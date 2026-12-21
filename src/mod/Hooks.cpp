@@ -3,9 +3,13 @@
 #include <ll/api/memory/Hook.h>
 #include <mc/client/renderer/BaseActorRenderContext.h>
 #include <mc/client/renderer/actor/ActorRenderDispatcher.h>
+#include <mc/client/player/LocalPlayer.h>
 #include <mc/client/renderer/blockactor/BlockActorRenderDispatcher.h>
+#include <mc/client/renderer/block/BlockTessellatorCache.h>
+#include <mc/common/Brightness.h>
 #include <mc/deps/minecraft_renderer/framebuilder/dragon/RenderMetadata.h>
 #include <mc/world/actor/Actor.h>
+#include <mc/world/level/block/BrightnessPair.h>
 #include <atomic>
 #include <cmath>
 
@@ -120,6 +124,44 @@ LL_TYPE_INSTANCE_HOOK(
         }
     }
     origin(ctx, source, component, block, renderPos, worldPos, renderAlphaLayer, forcedMat, forceTex, breakingAmount, renderMetadata);
+}
+
+// Auto-sprint: after the local player's own tick, force sprinting while
+// moving horizontally (not sneaking/swimming). Vanilla sprint conditions
+// (food, collisions) still apply on subsequent ticks.
+LL_TYPE_INSTANCE_HOOK(
+    CullAutoSprintHook,
+    ll::memory::HookPriority::Normal,
+    LocalPlayer,
+    &LocalPlayer::$aiStep,
+    void
+) {
+    origin();
+    auto const& cfg = CullMod::getInstance().getConfig();
+    if (!cfg.enabled || !cfg.autoSprint) return;
+    auto& self = get();
+    if (self.isSneaking() || self.isSwimming()) return;
+    Vec3 const& v = self.getVelocity();
+    if (v.x * v.x + v.z * v.z > 0.01f) {
+        self.setSprinting(true);
+    }
+}
+
+// Fullbright: max sky+block light for newly tessellated chunks.
+LL_TYPE_INSTANCE_HOOK(
+    CullFullbrightHook,
+    ll::memory::HookPriority::Normal,
+    BlockTessellatorCache,
+    &BlockTessellatorCache::$getLightColor,
+    BrightnessPair,
+    BlockPos const& p,
+    Block const*    blockHint
+) {
+    auto const& cfg = CullMod::getInstance().getConfig();
+    if (cfg.enabled && cfg.fullbright) {
+        return BrightnessPair{Brightness::MAX(), Brightness::MAX()};
+    }
+    return origin(p, blockHint);
 }
 
 void installHooks() {

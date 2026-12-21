@@ -27,6 +27,8 @@ static ll::Expected<> loadConfigFile(CullMod& mod, CullConfig& cfg) {
             {"entityRange", cfg.entityRange},
             {"blockEntityRange", cfg.blockEntityRange},
             {"logStats", cfg.logStats},
+            {"autoSprint", cfg.autoSprint},
+            {"fullbright", cfg.fullbright},
         };
         std::ofstream out{path};
         out << j.dump(4);
@@ -40,6 +42,8 @@ static ll::Expected<> loadConfigFile(CullMod& mod, CullConfig& cfg) {
     cfg.entityRange      = j.value("entityRange", cfg.entityRange);
     cfg.blockEntityRange = j.value("blockEntityRange", cfg.blockEntityRange);
     cfg.logStats         = j.value("logStats", cfg.logStats);
+    cfg.autoSprint       = j.value("autoSprint", cfg.autoSprint);
+    cfg.fullbright       = j.value("fullbright", cfg.fullbright);
     return {};
 }
 
