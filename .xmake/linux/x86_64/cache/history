@@ -1,0 +1,5 @@
+{
+    cmdlines = {
+        "xmake f -p windows -a x64 -m release --target_type=client -y -vD"
+    }
+}

@@ -1,0 +1,101 @@
+{
+    find_program_clang_arch_x64_plat_windows_checktoolas = {
+        clang = "/usr/bin/clang"
+    },
+    find_programver_fetch_package_system = {
+        ["/usr/bin/cmake"] = "4.2.2",
+        ["/usr/bin/ninja"] = "1.13.2"
+    },
+    find_program_clang_arch_x64_plat_windows_checktoolsh = {
+        ["clang++"] = "/usr/bin/clang++"
+    },
+    find_program_fetch_package_system = {
+        cmake = "/usr/bin/cmake",
+        levibuildscript = false,
+        bedrockdata = false,
+        ninja = "/usr/bin/ninja",
+        prelink = false
+    },
+    find_package_windows_x64_fetch_package_system = {
+        snappy_b3244272357b4994abb43dc0aa939d28_release_external = false,
+        ["rapidjson_5aec2755925a45d9974d95d2cb7038b1_release_2025.02.05_external"] = false,
+        ["gsl_cdcbe579518f475dbbe3954d5b394a71_release_v4.2.0_external"] = false,
+        ["pcg_cpp_6c550fbfc1bb49fbbed872829f6090b0_release_v1.0.0_external"] = false,
+        ["nlohmann_json_ab8414047c424750bdc9d7a0ff7afdde_release_v3.12.0_external"] = false,
+        ["expected-lite_36ca3aab48a04473a0b2d34e01875b34_release_v0.8.0_external"] = false,
+        ["magic_enum_03e2990032db4ea08102d17ff8a57da7_release_v0.9.7_external"] = false,
+        ["symbolprovider_8ef9d781a7854895b90a561f7f9be0ea_release_v1.3.0_external"] = false,
+        ["stb_5add428b704648039c039d4d74bed865_release_2025.03.14_external"] = false,
+        ["leveldb_2532d000dc9d47cbb618c80ba0e6d806_release_1.23_external"] = false,
+        ["fmt_ee1902dd7cff4195a287949f80dbce70_release_11.2.0_external"] = false,
+        ["glm_18615f0387cd4e2ab2e9ea9965afc784_release_1.0.1_external"] = false,
+        debug_assert_e3515434506a445792c1c83600bcf899_release_external = false,
+        ["type_safe_4b33a9a5c8154bd58b7d4007150f50b7_release_v0.2.4_external"] = false,
+        ["pfr_45e5102591a649fda279e67eaf92482a_release_2.1.1_external"] = false,
+        ["parallel-hashmap_01789a062bfd4c27ba236d537d9ff7c9_release_v2.0.0_external"] = false,
+        ["levilamina_330fd78b05484f45a8e255e4feab048a_release_26.60.*_external"] = false,
+        ["concurrentqueue_0cd923cdfb6a4256954a994422b17de9_release_v1.0.4_external"] = false,
+        ["entt_0d58f676872d486790799bfc6f016197_release_v4.0.0_external"] = false
+    },
+    find_package_windows_x64_fetch_package_xmake = {
+        ["xmake::debug_assert_e3515434506a445792c1c83600bcf899_release_v1.3.4_external"] = false,
+        ["xmake::pfr_45e5102591a649fda279e67eaf92482a_release_2.1.1_external"] = false,
+        ["xmake::expected-lite_36ca3aab48a04473a0b2d34e01875b34_release_v0.8.0_external"] = false,
+        ["xmake::nlohmann_json_ab8414047c424750bdc9d7a0ff7afdde_release_v3.12.0_external"] = false,
+        ["xmake::glm_18615f0387cd4e2ab2e9ea9965afc784_release_1.0.1_external"] = false,
+        ["xmake::entt_0d58f676872d486790799bfc6f016197_release_v4.0.0_external"] = false,
+        ["xmake::fmt_ee1902dd7cff4195a287949f80dbce70_release_11.2.0_external"] = false,
+        ["xmake::levilamina_330fd78b05484f45a8e255e4feab048a_release_26.60.14_external"] = false,
+        ["xmake::rapidjson_5aec2755925a45d9974d95d2cb7038b1_release_2025.02.05_external"] = false,
+        ["xmake::type_safe_4b33a9a5c8154bd58b7d4007150f50b7_release_v0.2.4_external"] = false,
+        ["xmake::symbolprovider_8ef9d781a7854895b90a561f7f9be0ea_release_v1.3.0_external"] = false,
+        ["xmake::magic_enum_03e2990032db4ea08102d17ff8a57da7_release_v0.9.7_external"] = false,
+        ["xmake::pcg_cpp_6c550fbfc1bb49fbbed872829f6090b0_release_v1.0.0_external"] = false,
+        ["xmake::stb_5add428b704648039c039d4d74bed865_release_2025.03.14_external"] = false,
+        ["xmake::gsl_cdcbe579518f475dbbe3954d5b394a71_release_v4.2.0_external"] = false,
+        ["xmake::parallel-hashmap_01789a062bfd4c27ba236d537d9ff7c9_release_v2.0.0_external"] = false,
+        ["xmake::concurrentqueue_0cd923cdfb6a4256954a994422b17de9_release_v1.0.4_external"] = false,
+        ["xmake::snappy_b3244272357b4994abb43dc0aa939d28_release_1.2.2_external"] = false,
+        ["xmake::leveldb_2532d000dc9d47cbb618c80ba0e6d806_release_1.23_external"] = false
+    },
+    find_program_fetch_package_xmake = {
+        cmake = false,
+        levibuildscript = false,
+        bedrockdata = false,
+        ninja = false,
+        prelink = false
+    },
+    ["detect.sdks.find_vcpkgdir"] = false,
+    find_programver = {
+        ["/usr/bin/cmake"] = "4.2.2",
+        ["/usr/bin/curl"] = "8.22.0"
+    },
+    find_program = {
+        tar = "/usr/bin/tar",
+        git = "/usr/bin/git",
+        gzip = "/usr/bin/gzip",
+        curl = "/usr/bin/curl",
+        brew = false,
+        cmake = "/usr/bin/cmake",
+        nim = false,
+        clang = "/usr/bin/clang",
+        gcc = "/usr/bin/gcc",
+        ninja = "/usr/bin/ninja",
+        ping = "/usr/bin/ping"
+    },
+    find_program_clang_arch_x64_plat_windows_checktoolcxx = {
+        clang = "/usr/bin/clang"
+    },
+    find_program_clang_arch_x64_plat_windows_checktoolranlib = {
+        ranlib = "/usr/bin/ranlib"
+    },
+    find_program_clang_arch_x64_plat_windows_checktoolar = {
+        ar = "/usr/bin/ar"
+    },
+    find_program_clang_arch_x64_plat_windows_checktoolld = {
+        ["clang++"] = "/usr/bin/clang++"
+    },
+    find_program_clang_arch_x64_plat_windows_checktoolcc = {
+        clang = "/usr/bin/clang"
+    }
+}

@@ -1,0 +1,15 @@
+{
+    levilamina = {
+        __enabled = false,
+        __requireconfs = {
+            configs = {
+                target_type = "client"
+            }
+        },
+        __requirestr = "levilamina 26.60.*"
+    },
+    levibuildscript = {
+        __requirestr = "levibuildscript",
+        __enabled = false
+    }
+}

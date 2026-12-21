@@ -1,0 +1,204 @@
+{
+    go_arch_x64_plat_windows = {
+        plat = "windows",
+        __checked = true,
+        __global = true,
+        arch = "x64"
+    },
+    fpc_arch_x86_64_plat_linux = {
+        plat = "linux",
+        __checked = true,
+        arch = "x86_64"
+    },
+    gfortran_arch_x86_64_plat_linux = {
+        plat = "linux",
+        __checked = true,
+        arch = "x86_64"
+    },
+    tool_platform_windows_x64_ld = {
+        toolname = "clangxx",
+        toolchain_info = {
+            plat = "windows",
+            name = "clang",
+            arch = "x64",
+            cachekey = "clang_arch_x64_plat_windows"
+        },
+        program = "/usr/bin/clang++"
+    },
+    gfortran_arch_x64_plat_windows = {
+        plat = "windows",
+        __checked = true,
+        __global = true,
+        arch = "x64"
+    },
+    rust_arch_x64_plat_windows = {
+        plat = "windows",
+        __checked = true,
+        __global = true,
+        arch = "x64"
+    },
+    clang_arch_x64_plat_windows = {
+        plat = "windows",
+        __checked = {
+            name = "clang",
+            program = "/usr/bin/clang"
+        },
+        __global = true,
+        arch = "x64"
+    },
+    nasm_arch_x64_plat_windows = {
+        plat = "windows",
+        __checked = true,
+        __global = true,
+        arch = "x64"
+    },
+    rust_arch_x86_64_plat_linux = {
+        plat = "linux",
+        __checked = true,
+        arch = "x86_64"
+    },
+    fasm_arch_x86_64_plat_linux = {
+        plat = "linux",
+        __checked = true,
+        arch = "x86_64"
+    },
+    tool_platform_windows_x64_cc = {
+        toolname = "clang",
+        toolchain_info = {
+            plat = "windows",
+            name = "clang",
+            arch = "x64",
+            cachekey = "clang_arch_x64_plat_windows"
+        },
+        program = "/usr/bin/clang"
+    },
+    swift_arch_x64_plat_windows = {
+        plat = "windows",
+        __checked = true,
+        __global = true,
+        arch = "x64"
+    },
+    gcc_arch_x86_64_plat_linux = {
+        plat = "linux",
+        __checked = {
+            name = "gcc",
+            program = "/usr/bin/gcc"
+        },
+        arch = "x86_64"
+    },
+    fpc_arch_x64_plat_windows = {
+        plat = "windows",
+        __checked = true,
+        __global = true,
+        arch = "x64"
+    },
+    yasm_arch_x86_64_plat_linux = {
+        plat = "linux",
+        __checked = true,
+        arch = "x86_64"
+    },
+    go_arch_x86_64_plat_linux = {
+        plat = "linux",
+        __checked = true,
+        arch = "x86_64"
+    },
+    yasm_arch_x64_plat_windows = {
+        plat = "windows",
+        __checked = true,
+        __global = true,
+        arch = "x64"
+    },
+    nasm_arch_x86_64_plat_linux = {
+        plat = "linux",
+        __checked = true,
+        arch = "x86_64"
+    },
+    tool_platform_windows_x64_cxx = {
+        toolname = "clang",
+        toolchain_info = {
+            plat = "windows",
+            name = "clang",
+            arch = "x64",
+            cachekey = "clang_arch_x64_plat_windows"
+        },
+        program = "/usr/bin/clang"
+    },
+    cuda_arch_x86_64_plat_linux = {
+        plat = "linux",
+        __checked = true,
+        arch = "x86_64"
+    },
+    swift_arch_x86_64_plat_linux = {
+        plat = "linux",
+        __checked = true,
+        arch = "x86_64"
+    },
+    cuda_arch_x64_plat_windows = {
+        plat = "windows",
+        __checked = true,
+        __global = true,
+        arch = "x64"
+    },
+    envs_arch_x86_64_plat_linux = {
+        plat = "linux",
+        __checked = true,
+        arch = "x86_64"
+    },
+    tool_platform_windows_x64_sh = {
+        toolname = "clangxx",
+        toolchain_info = {
+            plat = "windows",
+            name = "clang",
+            arch = "x64",
+            cachekey = "clang_arch_x64_plat_windows"
+        },
+        program = "/usr/bin/clang++"
+    },
+    msvc_arch_x64_plat_windows = {
+        plat = "windows",
+        __checked = false,
+        __global = true,
+        arch = "x64"
+    },
+    nim_arch_x86_64_plat_linux = {
+        plat = "linux",
+        __checked = false,
+        arch = "x86_64"
+    },
+    tool_platform_windows_x64_ranlib = {
+        toolname = "ranlib",
+        toolchain_info = {
+            plat = "windows",
+            name = "clang",
+            arch = "x64",
+            cachekey = "clang_arch_x64_plat_windows"
+        },
+        program = "/usr/bin/ranlib"
+    },
+    tool_platform_windows_x64_as = {
+        toolname = "clang",
+        toolchain_info = {
+            plat = "windows",
+            name = "clang",
+            arch = "x64",
+            cachekey = "clang_arch_x64_plat_windows"
+        },
+        program = "/usr/bin/clang"
+    },
+    tool_platform_windows_x64_ar = {
+        toolname = "ar",
+        toolchain_info = {
+            plat = "windows",
+            name = "clang",
+            arch = "x64",
+            cachekey = "clang_arch_x64_plat_windows"
+        },
+        program = "/usr/bin/ar"
+    },
+    nim_arch_x64_plat_windows = {
+        plat = "windows",
+        __checked = false,
+        __global = true,
+        arch = "x64"
+    }
+}

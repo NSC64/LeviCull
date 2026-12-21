@@ -1,0 +1,28 @@
+{
+    target_type = {
+        __scriptdir = "/home/pog/cull/levilamina/mod-cull",
+        __sourceinfo_values = {
+            client = {
+                file = "./xmake.lua",
+                line = 10
+            },
+            server = {
+                file = "./xmake.lua",
+                line = 10
+            }
+        },
+        showmenu = true,
+        __sourceinfo_default = {
+            client = {
+                file = "./xmake.lua",
+                line = 8
+            }
+        },
+        __sourceinfo_showmenu = { },
+        values = {
+            "server",
+            "client"
+        },
+        default = "client"
+    }
+}
