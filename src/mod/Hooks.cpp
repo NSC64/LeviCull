@@ -4,6 +4,7 @@
 #include <mc/client/renderer/BaseActorRenderContext.h>
 #include <mc/client/renderer/actor/ActorRenderDispatcher.h>
 #include <mc/client/renderer/blockactor/BlockActorRenderDispatcher.h>
+#include <mc/deps/minecraft_renderer/framebuilder/dragon/RenderMetadata.h>
 #include <mc/world/actor/Actor.h>
 #include <atomic>
 #include <cmath>
@@ -18,7 +19,7 @@ std::atomic<long long> g_blockSeen{0};
 std::atomic<long long> g_blockCulled{0};
 
 Vec3 const& cameraPos(BaseActorRenderContext& ctx) {
-    return *(*ctx.mImpl)->mCameraPosition;
+    return *(*ctx.mImpl).mCameraPosition;
 }
 
 bool beyondRange(Vec3 const& a, Vec3 const& b, float range) {
@@ -52,7 +53,7 @@ LL_TYPE_INSTANCE_HOOK(
     auto const& cfg = CullMod::getInstance().getConfig();
     ++g_actorSeen;
     if (cfg.enabled && cfg.entityRange > 0.0f) {
-        Vec3 const& cam = *ctx.mCameraPosition;
+        Vec3 const& cam = cameraPos(ctx);
         if (beyondRange(cam, entity.getPosition(), cfg.entityRange)) {
             long long culled = ++g_actorCulled;
             maybeLogStats(g_actorSeen.load(), culled, "actor");
@@ -79,7 +80,7 @@ LL_TYPE_INSTANCE_HOOK(
     auto const& cfg = CullMod::getInstance().getConfig();
     ++g_actorSeen;
     if (cfg.enabled && cfg.entityRange > 0.0f) {
-        Vec3 const& cam = *ctx.mCameraPosition;
+        Vec3 const& cam = cameraPos(ctx);
         if (beyondRange(cam, pos, cfg.entityRange)) {
             long long culled = ++g_actorCulled;
             maybeLogStats(g_actorSeen.load(), culled, "actor");
@@ -111,7 +112,7 @@ LL_TYPE_INSTANCE_HOOK(
     auto const& cfg = CullMod::getInstance().getConfig();
     ++g_blockSeen;
     if (cfg.enabled && cfg.blockEntityRange > 0.0f) {
-        Vec3 const& cam = *ctx.mCameraPosition;
+        Vec3 const& cam = cameraPos(ctx);
         if (beyondRange(cam, renderPos, cfg.blockEntityRange)) {
             long long culled = ++g_blockCulled;
             maybeLogStats(g_blockSeen.load(), culled, "block-actor");
