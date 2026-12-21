@@ -154,11 +154,12 @@ LL_TYPE_INSTANCE_HOOK(
 }
 
 // Fullbright: max sky+block light for newly tessellated chunks.
-// getLightColor is non-virtual (no $ wrapper) -> static hook form.
+// getLightColor has no generated $ wrapper (MCNAPI internal), so hook
+// by mangled symbol name (MSVC mangling, verified pattern from SDK).
 LL_STATIC_HOOK(
     CullFullbrightHook,
     ll::memory::HookPriority::Normal,
-    &BlockTessellatorCache::getLightColor,
+    ll::memory::SymbolView{"?getLightColor@BlockTessellatorCache@@QEAA?AUBrightnessPair@@AEBVBlockPos@@PEBVBlock@@@Z"},
     BrightnessPair,
     BlockPos const& p,
     Block const*    blockHint
@@ -172,7 +173,13 @@ LL_STATIC_HOOK(
 
 void installHooks() {
     auto& logger = CullMod::getInstance().getSelf().getLogger();
-    logger.info("LeviCull hooks registered (actor + block-actor distance culling; hooks activate with the mod)");
+    auto sym = ll::memory::resolveIdentifier<void*>(
+        ll::memory::SymbolView{"?getLightColor@BlockTessellatorCache@@QEAA?AUBrightnessPair@@AEBVBlockPos@@PEBVBlock@@@Z"}
+    );
+    logger.info(
+        "LeviCull hooks registered (actor + block-actor culling, auto-sprint, fullbright); getLightColor symbol={}",
+        sym ? "resolved" : "NOT RESOLVED"
+    );
 }
 
 } // namespace cullmod
