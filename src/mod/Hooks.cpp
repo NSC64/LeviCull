@@ -198,8 +198,8 @@ LL_TYPE_INSTANCE_HOOK(
     auto const& cfg = CullMod::getInstance().getConfig();
     if (cfg.enabled && cfg.fullbright) {
         BaseLightData copy = lightData;
-        *copy.mGamma            = 1.0f;
-        *copy.mDarkenWorldAmount = 0.0f;
+        copy.mGamma            = 1.0f;
+        copy.mDarkenWorldAmount = 0.0f;
         *copy.mSkyDarken         = 0.0f;
         *copy.mDarknessFactor    = 0.0f;
         return origin(copy, targetImage, imageLength, a, 1.0f, true);
@@ -222,8 +222,8 @@ LL_TYPE_INSTANCE_HOOK(
     auto const& cfg = CullMod::getInstance().getConfig();
     if (cfg.enabled && cfg.fullbright) {
         BaseLightData copy = lightData;
-        *copy.mGamma            = 1.0f;
-        *copy.mDarkenWorldAmount = 0.0f;
+        copy.mGamma            = 1.0f;
+        copy.mDarkenWorldAmount = 0.0f;
         *copy.mSkyDarken         = 0.0f;
         *copy.mDarknessFactor    = 0.0f;
         return origin(copy, targetImage, imageLength, a, true);
